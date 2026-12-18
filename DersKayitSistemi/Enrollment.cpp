@@ -5,8 +5,9 @@
 #include "Enrollment.h"
 #include "Student.h"
 #include "Assessment.h"
-#include "Exceptions.h"
+#include "RuleException.h"
 #include <cmath>
+using namespace std;
 
 Enrollment::Enrollment(Student* student)
     : student(student), average(0.0), letterGrade("") {
@@ -24,7 +25,7 @@ void Enrollment::setScore(int index, double score) {
     scores[static_cast<size_t>(index)] = score;
 }
 
-double Enrollment::calculateAverage(const std::vector<Assessment*>& assessments) {
+double Enrollment::calculateAverage(const vector<Assessment*>& assessments) {
     double total = 0.0;
 
     // Her degerlendirmenin katkisini hesapla; girilmemis notlari 0.0 say
@@ -41,11 +42,11 @@ double Enrollment::calculateAverage(const std::vector<Assessment*>& assessments)
     }
 
     // Iki ondalik basamaga yuvarla ve kaydet
-    average = std::round(total * 100.0) / 100.0;
+    average = round(total * 100.0) / 100.0;
     return average;
 }
 
-void Enrollment::setLetterGrade(const std::string& g) {
+void Enrollment::setLetterGrade(const string& g) {
     letterGrade = g;
 }
 
@@ -57,7 +58,7 @@ void Enrollment::setStudent(Student* s) {
     student = s;
 }
 
-const std::vector<double>& Enrollment::getScores() const {
+const vector<double>& Enrollment::getScores() const {
     return scores;
 }
 
@@ -76,6 +77,6 @@ void Enrollment::setAverage(double avg) {
     average = avg;
 }
 
-std::string Enrollment::getLetterGrade() const {
+string Enrollment::getLetterGrade() const {
     return letterGrade;
 }

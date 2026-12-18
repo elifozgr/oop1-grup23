@@ -11,18 +11,20 @@
 #include "Instructor.h"
 #include "Course.h"
 #include "Assessment.h"
-#include "Exceptions.h"
+#include "RuleException.h"
+#include "NotFoundException.h"
 #include <cmath>
 #include <iostream>
 #include <string>
 #include <vector>
+using namespace std;
 
 namespace {
 
 // Enrollment ortalama hesaplama testleri icin yardimci Assessment alt sinifi
 class TestAssessment : public Assessment {
 public:
-    TestAssessment(const std::string& name, double weight)
+    TestAssessment(const string& name, double weight)
         : Assessment(name, weight), testWeight(weight) {
     }
 
@@ -35,18 +37,18 @@ private:
 };
 
 // Tek bir test kosulunu kontrol eder ve sonucu raporlar
-void check(bool condition, const std::string& testName, int& passed, int& failed) {
+void check(bool condition, const string& testName, int& passed, int& failed) {
     if (condition) {
         ++passed;
-        std::cout << "[PASS] " << testName << std::endl;
+        cout << "[PASS] " << testName << endl;
     } else {
         ++failed;
-        std::cout << "[FAIL] " << testName << std::endl;
+        cout << "[FAIL] " << testName << endl;
     }
 }
 
 bool approxEqual(double a, double b, double eps = 1e-6) {
-    return std::fabs(a - b) < eps;
+    return fabs(a - b) < eps;
 }
 
 } // namespace
@@ -55,10 +57,10 @@ void DepartmentTest::run() {
     int passed = 0;
     int failed = 0;
 
-    std::cout << "=== DepartmentTest Basliyor ===" << std::endl;
+    cout << "=== DepartmentTest Basliyor ===" << endl;
 
     // 1. Notlandirma Politikalari Testleri (LetterGrading & PassFailGrading)
-    std::cout << "\n--- 1. Notlandirma Politikalari Testleri ---" << std::endl;
+    cout << "\n--- 1. Notlandirma Politikalari Testleri ---" << endl;
     LetterGrading letterPolicy;
     PassFailGrading passFailPolicy;
 
@@ -80,13 +82,13 @@ void DepartmentTest::run() {
     check(passFailPolicy.letterFor(85.0, false) == "YZ", "PassFailGrading: 85.0 ve passed=false -> YZ", passed, failed);
 
     // 2. Enrollment Ortalama Hesaplama ve Yuvarlama Testleri
-    std::cout << "\n--- 2. Enrollment Ortalama ve Yuvarlama Testleri ---" << std::endl;
+    cout << "\n--- 2. Enrollment Ortalama ve Yuvarlama Testleri ---" << endl;
     Student s1(101, "Ali Yilmaz", "ali", "1234", 10);
     Enrollment enrollment(&s1);
 
     TestAssessment a1("Vize", 1.0 / 3.0);
     TestAssessment a2("Final", 2.0 / 3.0);
-    std::vector<Assessment*> assessments;
+    vector<Assessment*> assessments;
     assessments.push_back(&a1);
     assessments.push_back(&a2);
 
@@ -119,7 +121,7 @@ void DepartmentTest::run() {
     check(negativeIndexThrown, "Enrollment: negatif indeks RuleException firlatir", passed, failed);
 
     // 3. Department Giris, Kredi Limiti ve Yetki Kontrolleri
-    std::cout << "\n--- 3. Department Kredi ve Yetki Kontrol Testleri ---" << std::endl;
+    cout << "\n--- 3. Department Kredi ve Yetki Kontrol Testleri ---" << endl;
     Department dept("Bilgisayar Muhendisligi");
 
     Instructor inst1(201, "Ayse Demir", "ayse", "pass1", "Prof. Dr.");
@@ -195,6 +197,6 @@ void DepartmentTest::run() {
     }
     check(ownCourseNotFoundThrown, "Department: findOwnCourse olmayan derste NotFoundException firlatir", passed, failed);
 
-    std::cout << "\n=== DepartmentTest Tamamlandi ===" << std::endl;
-    std::cout << "Toplam: " << (passed + failed) << ", Basarili: " << passed << ", Basarisiz: " << failed << std::endl;
+    cout << "\n=== DepartmentTest Tamamlandi ===" << endl;
+    cout << "Toplam: " << (passed + failed) << ", Basarili: " << passed << ", Basarisiz: " << failed << endl;
 }

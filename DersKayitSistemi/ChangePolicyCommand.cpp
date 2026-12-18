@@ -9,8 +9,9 @@
 #include "InputHelper.h"
 #include "LetterGrading.h"
 #include "PassFailGrading.h"
-#include "Exceptions.h"
+#include "RuleException.h"
 #include <iostream>
+using namespace std;
 
 ChangePolicyCommand::ChangePolicyCommand(Department& dept, int instructorID)
     : dept(dept), instructorID(instructorID) {
@@ -20,7 +21,7 @@ ChangePolicyCommand::ChangePolicyCommand(Department& dept, Instructor* instructo
     : dept(dept), instructorID(instructor != nullptr ? instructor->getID() : -1) {
 }
 
-std::string ChangePolicyCommand::getLabel() const {
+string ChangePolicyCommand::getLabel() const {
     return "Notlandirma politikasini degistir";
 }
 
@@ -30,17 +31,17 @@ void ChangePolicyCommand::execute() {
     Course* course = dept.findOwnCourse(courseID, instructorID);
 
     // Yeni politika secimi istenir
-    std::cout << "Notlandirma Politikalari:" << std::endl;
-    std::cout << "1. Harf Notu (AA-FF)" << std::endl;
-    std::cout << "2. Gecti/Kaldi (YT/YZ)" << std::endl;
+    cout << "Notlandirma Politikalari:" << endl;
+    cout << "1. Harf Notu (AA-FF)" << endl;
+    cout << "2. Gecti/Kaldi (YT/YZ)" << endl;
 
     int choice = InputHelper::readInt("Seciminiz (1-2): ");
     if (choice == 1) {
         course->setPolicy(new LetterGrading());
-        std::cout << "Notlandirma politikasi Harf Notu (AA-FF) olarak guncellendi." << std::endl;
+        cout << "Notlandirma politikasi Harf Notu (AA-FF) olarak guncellendi." << endl;
     } else if (choice == 2) {
         course->setPolicy(new PassFailGrading());
-        std::cout << "Notlandirma politikasi Gecti/Kaldi (YT/YZ) olarak guncellendi." << std::endl;
+        cout << "Notlandirma politikasi Gecti/Kaldi (YT/YZ) olarak guncellendi." << endl;
     } else {
         throw RuleException("Gecersiz politika secimi.");
     }

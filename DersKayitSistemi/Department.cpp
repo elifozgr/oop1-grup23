@@ -6,14 +6,16 @@
 #include "User.h"
 #include "Student.h"
 #include "Course.h"
-#include "Exceptions.h"
+#include "RuleException.h"
+#include "NotFoundException.h"
 #include <iostream>
+using namespace std;
 
-Department::Department(const std::string& name)
+Department::Department(const string& name)
     : name(name) {
 }
 
-std::string Department::getName() const {
+string Department::getName() const {
     return name;
 }
 
@@ -37,15 +39,15 @@ User* Department::findUser(int userID) {
     return found;
 }
 
-const std::vector<User*>& Department::getUsers() const {
+const vector<User*>& Department::getUsers() const {
     return users;
 }
 
-const std::vector<Course*>& Department::getCourses() const {
+const vector<Course*>& Department::getCourses() const {
     return courses;
 }
 
-User* Department::login(const std::string& user, const std::string& pass) {
+User* Department::login(const string& user, const string& pass) {
     // Tum kullanicilar arasinda kullanici adi ve sifre eslesmesi ara
     for (size_t i = 0; i < users.size(); ++i) {
         if (users[i] != nullptr && users[i]->checkAccount(user, pass)) {
@@ -111,7 +113,7 @@ void Department::printCoursesOfStudent(int studentID) {
         }
     }
     if (!foundAny) {
-        std::cout << "Ogrencinin kayitli oldugu ders bulunamadi." << std::endl;
+        cout << "Ogrencinin kayitli oldugu ders bulunamadi." << endl;
     }
 }
 
@@ -125,17 +127,17 @@ void Department::printCoursesOfInstructor(int instructorID) {
         }
     }
     if (!foundAny) {
-        std::cout << "Ogretim elemanina ait ders bulunamadi." << std::endl;
+        cout << "Ogretim elemanina ait ders bulunamadi." << endl;
     }
 }
 
 void Department::listCourses() {
     if (courses.empty()) {
-        std::cout << "Bolumde kayitli ders bulunamadi." << std::endl;
+        cout << "Bolumde kayitli ders bulunamadi." << endl;
         return;
     }
 
-    std::cout << "=== " << name << " Ders Listesi ===" << std::endl;
+    cout << "=== " << name << " Ders Listesi ===" << endl;
     for (size_t i = 0; i < courses.size(); ++i) {
         if (courses[i] != nullptr) {
             courses[i]->printProperties();

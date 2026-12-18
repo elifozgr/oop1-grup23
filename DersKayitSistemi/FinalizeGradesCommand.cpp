@@ -8,6 +8,7 @@
 #include "Course.h"
 #include "InputHelper.h"
 #include <iostream>
+using namespace std;
 
 FinalizeGradesCommand::FinalizeGradesCommand(Department& dept, int instructorID)
     : dept(dept), instructorID(instructorID) {
@@ -17,7 +18,7 @@ FinalizeGradesCommand::FinalizeGradesCommand(Department& dept, Instructor* instr
     : dept(dept), instructorID(instructor != nullptr ? instructor->getID() : -1) {
 }
 
-std::string FinalizeGradesCommand::getLabel() const {
+string FinalizeGradesCommand::getLabel() const {
     return "Ders notlarini kesinlestir";
 }
 
@@ -28,5 +29,5 @@ void FinalizeGradesCommand::execute() {
 
     // Ders notlari kesinlestirilir
     course->finalizeGrades();
-    std::cout << "Ders notlari basariyla kesinlestirildi." << std::endl;
+    cout << "Ders notlari basariyla kesinlestirildi." << endl;
 }

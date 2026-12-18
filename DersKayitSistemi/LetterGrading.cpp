@@ -4,15 +4,16 @@
 
 #include "LetterGrading.h"
 #include <cmath>
+using namespace std;
 
-std::string LetterGrading::letterFor(double average, bool passed) const {
+string LetterGrading::letterFor(double average, bool passed) const {
     // Gecme kosulu saglanmadiysa ortalama ne olursa olsun FF dondurulur
     if (!passed) {
         return "FF";
     }
 
     // Ortalama iki ondalik basamaga yuvarlanir
-    double rounded = std::round(average * 100.0) / 100.0;
+    double rounded = round(average * 100.0) / 100.0;
 
     if (rounded >= 90.0) {
         return "AA";
