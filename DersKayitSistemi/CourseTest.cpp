@@ -1,6 +1,6 @@
-// Dosya  : CourseTest.cpp
-// Yazar  : Ceren Kokten
-// Tarih  : 17.12.2026
+// CourseTest.cpp
+// Yazar: Ceren Kokten
+// Tarih: 17/12/2026
 // Aciklama: Course kurallarini (Kural 1, 3, 4) ve not hesabini sinar.
 #include "CourseTest.h"
 
@@ -18,35 +18,37 @@
 #include "InvalidScoreException.h"
 #include "NotFoundException.h"
 
+using namespace std;
+
 namespace {
     int okCount = 0;
     int failCount = 0;
 
-    void check(const std::string& label, bool condition) {
-        if (condition) { okCount++; std::cout << "[OK]    " << label << "\n"; }
-        else { failCount++; std::cout << "[HATA]  " << label << "\n"; }
+    void check(const string& label, bool condition) {
+        if (condition) { okCount++; cout << "[OK]    " << label << "\n"; }
+        else { failCount++; cout << "[HATA]  " << label << "\n"; }
     }
 
     // f() cagrisinin Ex turunde bir exception firlatmasini bekler.
     template <typename Ex, typename F>
-    void expectThrow(const std::string& label, F f) {
+    void expectThrow(const string& label, F f) {
         try {
             f();
         }
         catch (const Ex&) {
-            okCount++; std::cout << "[OK]    " << label << "\n"; return;
+            okCount++; cout << "[OK]    " << label << "\n"; return;
         }
         catch (...) {
-            failCount++; std::cout << "[HATA]  " << label << " (yanlis exception turu)\n"; return;
+            failCount++; cout << "[HATA]  " << label << " (yanlis exception turu)\n"; return;
         }
-        failCount++; std::cout << "[HATA]  " << label << " (exception firlatilmadi)\n";
+        failCount++; cout << "[HATA]  " << label << " (exception firlatilmadi)\n";
     }
 }
 
 void CourseTest::run() {
     okCount = 0;
     failCount = 0;
-    std::cout << "=== Course Testleri ===\n";
+    cout << "=== Course Testleri ===\n";
 
     Instructor* hoca = new Instructor(1, "Ahmet Yilmaz", "ayilmaz", "1234", "Dr.");
     Student* s1 = new Student(1001, "Ali Kaya", "akaya", "12345", 30);
@@ -54,6 +56,9 @@ void CourseTest::run() {
     Student* s3 = new Student(1003, "Can Ozturk", "cozturk", "12345", 30);
     LetterGrading* harf = new LetterGrading();
     Course* c = new Course(101, "Nesne Tabanli Programlama I", 4, 2, hoca);
+
+    check("getID dersin kimligini dondurdu", c->getID() == 101);
+    c->printProperties();
 
     // --- Kural 1: kayit, tekrar kayit, kapasite ---
     c->enroll(s1);
@@ -111,13 +116,13 @@ void CourseTest::run() {
 
     c->finalizeGrades();
     check("Durum Finalized oldu", c->getStatus() == Finalized);
-    std::cout << "\nBeklenen: Ali Kaya 67.00 DC, Ayse Demir 63.00 FF\n";
+    cout << "\nBeklenen: Ali Kaya 67.00 DC, Ayse Demir 63.00 FF\n";
     c->printGradeList();
-    std::cout << "\n";
+    cout << "\n";
     c->printStudentResult(1001);
-    std::cout << "\n";
+    cout << "\n";
     c->printAssessments();
-    std::cout << "\n";
+    cout << "\n";
 
     // --- Finalized sonrasi hicbir sey degismez ---
     expectThrow<RuleException>("Finalized iken tekrar finalizeGrades reddedildi", [&] { c->finalizeGrades(); });
@@ -125,7 +130,7 @@ void CourseTest::run() {
     expectThrow<RuleException>("Finalized iken startGrading reddedildi", [&] { c->startGrading(); });
     expectThrow<NotFoundException>("Kayitli olmayan ogrencinin sonucu istenemez", [&] { c->printStudentResult(9999); });
 
-    std::cout << "\nSonuc: " << okCount << " basarili, " << failCount << " basarisiz\n";
+    cout << "\nSonuc: " << okCount << " basarili, " << failCount << " basarisiz\n";
 
     delete c;      // degerlendirmeleri ve kayitlari da siler
     delete harf;

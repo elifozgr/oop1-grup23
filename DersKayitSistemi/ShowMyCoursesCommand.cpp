@@ -1,6 +1,6 @@
-// Dosya  : ShowMyCoursesCommand.cpp
-// Yazar  : Ceren Kokten
-// Tarih  : 17.12.2026
+// ShowMyCoursesCommand.cpp
+// Yazar: Ceren Kokten
+// Tarih: 17/12/2026
 // Aciklama: Ogretim elemaninin kendi derslerini ve degerlendirmelerini listeler. Hatalar menu tarafindan yakalanir.
 #include "ShowMyCoursesCommand.h"
 
@@ -10,11 +10,13 @@
 #include "Instructor.h"
 #include "Course.h"
 
+using namespace std;
+
 ShowMyCoursesCommand::ShowMyCoursesCommand(Department* department, Instructor* instructor)
     : department(department), instructor(instructor) {
 }
 
-std::string ShowMyCoursesCommand::getLabel() const {
+string ShowMyCoursesCommand::getLabel() const {
     return "Derslerimi goster";
 }
 

@@ -1,4 +1,4 @@
-//EnterScoreCommand.cpp
+//  EnterScoreCommand.cpp
 // Yazar: Ceren Kokten
 // Tarih: 18/12/2026
 // Aciklama: Ogretim elemaninin sectigi derste bir ogrencinin bir degerlendirmedeki notunu girer. Hatalar menu tarafindan yakalanir.
@@ -11,30 +11,32 @@
 #include "Course.h"
 #include "InputHelper.h"
 
+using namespace std;
+
 EnterScoreCommand::EnterScoreCommand(Department* department, Instructor* instructor)
     : department(department), instructor(instructor) {
 }
 
-std::string EnterScoreCommand::getLabel() const {
+string EnterScoreCommand::getLabel() const {
     return "Not gir";
 }
 
 void EnterScoreCommand::execute() {
-    std::cout << "Ders kimligi: ";
+    cout << "Ders kimligi: ";
     int courseID = InputHelper::readInt();
     Course* course = department->findOwnCourse(courseID, instructor->getID());
 
     // Kullanici hangi degerlendirmeyi sececegini gorsun (numaralar 1'den baslar).
     course->printAssessments();
 
-    std::cout << "Ogrenci numarasi: ";
+    cout << "Ogrenci numarasi: ";
     int studentID = InputHelper::readInt();
-    std::cout << "Degerlendirme numarasi: ";
+    cout << "Degerlendirme numarasi: ";
     int number = InputHelper::readInt();
-    std::cout << "Not: ";
+    cout << "Not: ";
     double score = InputHelper::readDouble();
 
-    // Ekranda numara 1'den baslar, Course::enterScore ise indeks 0'dan baslar.
+    // Ekranda numara 1'den baslar, Course::enterScore ise index 0'dan baslar.
     course->enterScore(studentID, number - 1, score);
-    std::cout << "Not kaydedildi.\n";
+    cout << "Not kaydedildi.\n";
 }

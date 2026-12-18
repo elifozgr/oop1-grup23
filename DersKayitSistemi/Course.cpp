@@ -17,12 +17,14 @@
 #include "RuleException.h"
 #include "NotFoundException.h"
 
+using namespace std;
+
 namespace {
     // Ondalikli agirlik toplamini 100 ile karsilastirirken kullanilan tolerans.
     const double EPS = 1e-9;
 
     // Durumu ekranda gostermek icin yaziya cevirir (Turkce karakter kullanilmaz).
-    std::string statusText(CourseStatus s) {
+    string statusText(CourseStatus s) {
         switch (s) {
         case Open:    return "Acik";
         case Grading: return "Not Girisi";
@@ -31,7 +33,7 @@ namespace {
     }
 }
 
-Course::Course(int courseID, const std::string& name, int credits, int capacity,
+Course::Course(int courseID, const string& name, int credits, int capacity,
     Instructor* instructor)
     : courseID(courseID), name(name), credits(credits), capacity(capacity),
     instructor(instructor), policy(nullptr), status(Open) {
@@ -111,7 +113,7 @@ void Course::startGrading() {
     // Politika Open disinda degistirilemedigi icin eksikse Grading'e gecilmemelidir.
     if (policy == nullptr)
         throw RuleException("Not girisinden once notlandirma politikasi belirlenmelidir.");
-    if (std::fabs(totalWeight() - 100.0) > EPS)     // Kural 3: toplam tam 100
+    if (fabs(totalWeight() - 100.0) > EPS)     // Kural 3: toplam tam 100
         throw RuleException("Not girisi icin degerlendirmelerin toplam agirligi tam 100 olmalidir.");
     status = Grading;
 }
@@ -136,7 +138,7 @@ void Course::finalizeGrades() {
         Enrollment* e = enrollments[i];
         double rawAverage = e->calculateAverage(assessments);
         // Harf notu, iki ondaliga yuvarlanmis ortalamaya gore verilir.
-        double avg = std::round(rawAverage * 100.0) / 100.0;
+        double avg = round(rawAverage * 100.0) / 100.0;
         // Herhangi bir degerlendirmenin isPassing() denetimi basarisizsa passed false olur.
         bool passed = true;
         for (size_t j = 0; j < assessments.size(); j++) {
@@ -150,7 +152,7 @@ void Course::finalizeGrades() {
 }
 
 void Course::printProperties() const {
-    std::cout << "Ders No    : " << courseID << "\n"
+    cout << "Ders No    : " << courseID << "\n"
         << "Ders Adi   : " << name << "\n"
         << "Kredi      : " << credits << "\n"
         << "Kapasite   : " << enrollments.size() << "/" << capacity << "\n"
@@ -159,30 +161,30 @@ void Course::printProperties() const {
 }
 
 void Course::printGradeList() const {
-    std::ios::fmtflags oldFlags = std::cout.flags();
-    std::streamsize oldPrecision = std::cout.precision();
-    std::cout << std::fixed << std::setprecision(2);
+    ios::fmtflags oldFlags = cout.flags();
+    streamsize oldPrecision = cout.precision();
+    cout << fixed << setprecision(2);
 
-    std::cout << courseID << " " << name << " (" << statusText(status) << ")\n";
-    std::cout << std::left << std::setw(8) << "No" << std::setw(24) << "Ad Soyad";
+    cout << courseID << " " << name << " (" << statusText(status) << ")\n";
+    cout << left << setw(8) << "No" << setw(24) << "Ad Soyad";
     for (size_t j = 0; j < assessments.size(); j++)
-        std::cout << std::setw(12) << assessments[j]->getName();
-    std::cout << std::setw(10) << "Ortalama" << "Harf\n";
+        cout << setw(12) << assessments[j]->getName();
+    cout << setw(10) << "Ortalama" << "Harf\n";
 
     for (size_t i = 0; i < enrollments.size(); i++) {
         Enrollment* e = enrollments[i];
-        std::cout << std::setw(8) << e->getStudent()->getID()
-            << std::setw(24) << e->getStudent()->getName();
+        cout << setw(8) << e->getStudent()->getID()
+            << setw(24) << e->getStudent()->getName();
         for (size_t j = 0; j < assessments.size(); j++)
-            std::cout << std::setw(12) << e->getScore(static_cast<int>(j));
+            cout << setw(12) << e->getScore(static_cast<int>(j));
         if (status == Finalized)
-            std::cout << std::setw(10) << e->getAverage() << e->getLetterGrade() << "\n";
+            cout << setw(10) << e->getAverage() << e->getLetterGrade() << "\n";
         else
-            std::cout << std::setw(10) << "-" << "-\n";   // henuz hesaplanmadi
+            cout << setw(10) << "-" << "-\n";   // henuz hesaplanmadi
     }
 
-    std::cout.flags(oldFlags);
-    std::cout.precision(oldPrecision);
+    cout.flags(oldFlags);
+    cout.precision(oldPrecision);
 }
 
 int Course::getID() const {
@@ -205,22 +207,22 @@ double Course::totalWeight() const {
 }
 
 void Course::printAssessments() const {
-    std::ios::fmtflags oldFlags = std::cout.flags();
-    std::streamsize oldPrecision = std::cout.precision();
-    std::cout << std::fixed << std::setprecision(2);
+    ios::fmtflags oldFlags = cout.flags();
+    streamsize oldPrecision = cout.precision();
+    cout << fixed << setprecision(2);
 
-    std::cout << courseID << " " << name << " - Degerlendirmeler\n";
+    cout << courseID << " " << name << " - Degerlendirmeler\n";
     if (assessments.empty())
-        std::cout << "Henuz degerlendirme eklenmemis.\n";
+        cout << "Henuz degerlendirme eklenmemis.\n";
     for (size_t i = 0; i < assessments.size(); i++) {
-        std::cout << (i + 1) << ". " << std::left << std::setw(14) << assessments[i]->getName()
+        cout << (i + 1) << ". " << left << setw(14) << assessments[i]->getName()
             << "Agirlik: %" << assessments[i]->getWeight()
             << "  En yuksek not: " << assessments[i]->getMaxScore() << "\n";
     }
-    std::cout << "Toplam agirlik: %" << totalWeight() << "\n";
+    cout << "Toplam agirlik: %" << totalWeight() << "\n";
 
-    std::cout.flags(oldFlags);
-    std::cout.precision(oldPrecision);
+    cout.flags(oldFlags);
+    cout.precision(oldPrecision);
 }
 
 void Course::printStudentResult(int studentID) const {
@@ -228,27 +230,27 @@ void Course::printStudentResult(int studentID) const {
     if (e == nullptr)
         throw NotFoundException("Ogrenci bu derse kayitli degil.");
 
-    std::ios::fmtflags oldFlags = std::cout.flags();
-    std::streamsize oldPrecision = std::cout.precision();
-    std::cout << std::fixed << std::setprecision(2);
+    ios::fmtflags oldFlags = cout.flags();
+    streamsize oldPrecision = cout.precision();
+    cout << fixed << setprecision(2);
 
-    std::cout << courseID << " " << name << " (" << credits << " kredi) - "
+    cout << courseID << " " << name << " (" << credits << " kredi) - "
         << statusText(status) << "\n";
     if (status == Finalized) {
         for (size_t j = 0; j < assessments.size(); j++)
-            std::cout << "  " << assessments[j]->getName() << ": "
+            cout << "  " << assessments[j]->getName() << ": "
             << e->getScore(static_cast<int>(j)) << "\n";
-        std::cout << "  Ortalama: " << e->getAverage()
+        cout << "  Ortalama: " << e->getAverage()
             << "  Harf: " << e->getLetterGrade() << "\n";
     }
     else {
-        std::cout << "  Notlar henuz kesinlesmedi.\n";
+        cout << "  Notlar henuz kesinlesmedi.\n";
     }
 
-    std::cout.flags(oldFlags);
-    std::cout.precision(oldPrecision);
+    cout.flags(oldFlags);
+    cout.precision(oldPrecision);
 }
 
-const std::string& Course::getName() const { return name; }
+const string& Course::getName() const { return name; }
 int Course::getCredits() const { return credits; }
 CourseStatus Course::getStatus() const { return status; }
