@@ -1,5 +1,5 @@
 // AppException.h
-// Yazar: Berker
+// Yazar: Berker OZER
 // Tarih: 21.12.2026
 
 #ifndef APPEXCEPTION_H
