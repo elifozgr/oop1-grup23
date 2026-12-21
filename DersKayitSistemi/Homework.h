@@ -1,5 +1,5 @@
 // Homework.h
-// Yazar: Berker
+// Yazar: Berker OZER
 // Tarih: 21.12.2026
 // Aciklama: maxScore uzerinden notlandirilan odev (ornegin 10 uzerinden).
 
