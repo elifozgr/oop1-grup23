@@ -1,5 +1,5 @@
 // NotFoundException.cpp
-// Yazar: Berker
+// Yazar: Berker OZER
 // Tarih: 21.12.2026
 
 #include "NotFoundException.h"
