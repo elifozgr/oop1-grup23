@@ -74,7 +74,7 @@ void SampleData::load(Department& dept) {
         c103->setPolicy(new PassFailGrading());
 
         // ---------- Ders 104: dort degerlendirme, harf notu (25 + 25 + 10 + 40 = 100) ----------
-        Course* c104 = new Course(104, "Sayısal Yontemler", 4, 30, inst1);
+        Course* c104 = new Course(104, "Sayisal Yontemler", 4, 30, inst1);
         dept.addCourse(c104);
         c104->addAssessment(new Exam("Midterm", 25));
         c104->addAssessment(new Project("Project", 25, 10));
