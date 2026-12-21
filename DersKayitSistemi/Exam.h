@@ -1,5 +1,5 @@
 // Exam.h
-// Yazar: Berker
+// Yazar: Berker OZER
 // Tarih: 21.12.2026
 // Aciklama: 100 uzerinden notlandirilan sinav. Gecmek icin alinmasi gereken
 //           en dusuk not (minScore) tanimlanabilir.
