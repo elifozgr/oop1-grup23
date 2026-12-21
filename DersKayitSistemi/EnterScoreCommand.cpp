@@ -22,8 +22,8 @@ string EnterScoreCommand::getLabel() const {
 }
 
 void EnterScoreCommand::execute() {
-    cout << "Ders kimligi: ";
-    int courseID = InputHelper::readInt();
+  
+    int courseID = InputHelper::readInt("Ders kimligi: ");
     Course* course = department->findOwnCourse(courseID, instructor->getID());
 
     // Kullanici hangi degerlendirmeyi sececegini gorsun (numaralar 1'den baslar).
