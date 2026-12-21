@@ -37,7 +37,7 @@ void SampleData::load(Department& dept) {
     dept.addUser(inst2);
 
     // ---------- Ogrenciler (5), en fazla 30 kredi ----------
-    Student* s1 = new Student(1001, "Berker Ozer", "Bozer" "12345", 30);
+    Student* s1 = new Student(1001, "Berker Ozer", "Bozer", "12345", 30);
     Student* s2 = new Student(1002, "Mehmet Furuncu", "Mfuruncu", "12345", 30);
     Student* s3 = new Student(1003, "Ceren Kokten", "Ckokten", "12345", 30);
     Student* s4 = new Student(1004, "Elif Ozgur", "Eozgur", "12345", 30);
