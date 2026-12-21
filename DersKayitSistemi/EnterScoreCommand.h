@@ -19,8 +19,8 @@ private:
 
 public:
 	EnterScoreCommand(Department* department, Instructor* instructor);
-	std::string getLabel() const ovveride;
-	void execute() ovveride;
+	std::string getLabel() const override;
+	void execute() override;
 };
 
 #endif

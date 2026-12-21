@@ -22,8 +22,8 @@ string ShowGradeListCommand::getLabel() const {
 }
 
 void ShowGradeListCommand::execute() {
-    cout << "Ders kimligi: ";
-    int courseID = InputHelper::readInt();
+   
+    int courseID = InputHelper::readInt("Ders kimligi: ");
     Course* course = department->findOwnCourse(courseID, instructor->getID());
     course->printGradeList();
 }

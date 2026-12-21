@@ -22,8 +22,7 @@ string StartGradingCommand::getLabel() const {
 }
 
 void StartGradingCommand::execute() {
-    cout << "Ders kimligi: ";
-    int courseID = InputHelper::readInt();
+    int courseID = InputHelper::readInt("Ders kimligi: ");
     // Ders bu ogretim elemaninin degilse findOwnCourse exception firlatir.
     Course* course = department->findOwnCourse(courseID, instructor->getID());
     course->startGrading();

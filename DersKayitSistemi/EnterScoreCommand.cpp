@@ -29,12 +29,12 @@ void EnterScoreCommand::execute() {
     // Kullanici hangi degerlendirmeyi sececegini gorsun (numaralar 1'den baslar).
     course->printAssessments();
 
-    cout << "Ogrenci numarasi: ";
-    int studentID = InputHelper::readInt();
-    cout << "Degerlendirme numarasi: ";
-    int number = InputHelper::readInt();
-    cout << "Not: ";
-    double score = InputHelper::readDouble();
+    
+    int studentID = InputHelper::readInt("Ogrenci numarasi: ");
+
+    int number = InputHelper::readInt("Degerlendirme numarasi: ");
+   
+    double score = InputHelper::readDouble("Not: ");
 
     // Ekranda numara 1'den baslar, Course::enterScore ise index 0'dan baslar.
     course->enterScore(studentID, number - 1, score);

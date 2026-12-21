@@ -47,7 +47,8 @@ Course::Course(int courseID, const string& name, int credits, int capacity,
 
 Course::~Course() {
     // Composition: degerlendirmeler ve kayitlar Course'a aittir, burada silinir.
-    // instructor, policy ve ogrenciler baska yerde yonetilir; silinmez.
+    // instructor ve ogrenciler baska yerde yonetilir; silinmez.
+    delete policy;
     for (size_t i = 0; i < assessments.size(); i++)
         delete assessments[i];
     for (size_t i = 0; i < enrollments.size(); i++)
@@ -79,6 +80,10 @@ void Course::setPolicy(GradingPolicy* p) {
         throw RuleException("Notlandirma politikasi yalnizca ders Open iken degistirilebilir.");
     if (p == nullptr)
         throw RuleException("Her dersin bir notlandirma politikasi olmalidir.");
+    if (policy == p)
+        return;
+    
+    delete policy;  //eski politika silinir
     policy = p;
 }
 

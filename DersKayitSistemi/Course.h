@@ -11,20 +11,20 @@
 #include "CourseStatus.h"
 
 class Student;
-class Instuctor;
+class Instructor;
 class Assessment;
 class Enrollment;
 class GradingPolicy;
 
 class Course {
 private:
-	int courseId; //dersin kimligi
+	int courseID; //dersin kimligi
 	std::string name; //dersin adi
-	int credit;//dersin kredisi
+	int credits;//dersin kredisi
 	int capacity;// ogrenci kontenjani
 	Instructor* instructor; //dersi veren ogretim elemani
-	std::vector<Assessment> assessments;//degerlendirmeler
-	std::vector<Enrollment> enrollments;//kayitli ogrenciler
+	std::vector<Assessment*> assessments;//degerlendirmeler
+	std::vector<Enrollment*> enrollments;//kayitli ogrenciler
 	GradingPolicy* policy;//notlandirma
 	CourseStatus status;
 	
@@ -37,7 +37,7 @@ private:
 
 
 public:
-	Course(int courseId, const std::string& name, int credit, int capacity, Instructor* instructor);
+	Course(int courseID, const std::string& name, int credits, int capacity, Instructor* instructor);
 	~Course();
 
 	//metodlar
@@ -52,14 +52,14 @@ public:
 	void printGradeList() const;
 	void printProperties() const;	//dersin ozelliklerini gosterir
 	
-	int getInstructorId() const;
+	int getInstructorID() const;
 	bool isEnrolled(int studentID) const;
 	double totalWeight() const;
 	void printAssessments() const;      // numaralar 1'den baslar (menude gosterim icin)
 	void printStudentResult(int studentID) const;
 
 	// --- Rutin getter'lar ---
-	int getCourseID() const;
+
 	const std::string& getName() const;
 	int getCredits() const;
 	CourseStatus getStatus() const;
