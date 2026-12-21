@@ -16,7 +16,11 @@ class Course;
 class Department {
 public:
     explicit Department(const std::string& name);
-    ~Department() = default;
+    ~Department();
+
+    // Composition sahiplik nedeniyle kopyalama engellenir
+    Department(const Department&) = delete;
+    Department& operator=(const Department&) = delete;
 
     // Verilen isaretci vektorunde getID() degerine gore arama yapan genel template fonksiyonu
     template <typename T>

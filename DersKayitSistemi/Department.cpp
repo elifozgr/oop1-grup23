@@ -15,6 +15,19 @@ Department::Department(const string& name)
     : name(name) {
 }
 
+Department::~Department() {
+    // Composition geregi bolume ait tum ders ve kullanici nesneleri temizlenir
+    for (size_t i = 0; i < courses.size(); ++i) {
+        delete courses[i];
+    }
+    courses.clear();
+
+    for (size_t i = 0; i < users.size(); ++i) {
+        delete users[i];
+    }
+    users.clear();
+}
+
 string Department::getName() const {
     return name;
 }

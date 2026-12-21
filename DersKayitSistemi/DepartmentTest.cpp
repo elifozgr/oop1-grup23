@@ -32,6 +32,10 @@ public:
         return score * testWeight;
     }
 
+    double getMaxScore() const override {
+        return 100.0;
+    }
+
 private:
     double testWeight;
 };
@@ -124,25 +128,26 @@ void DepartmentTest::run() {
     cout << "\n--- 3. Department Kredi ve Yetki Kontrol Testleri ---" << endl;
     Department dept("Bilgisayar Muhendisligi");
 
-    Instructor inst1(201, "Ayse Demir", "ayse", "pass1", "Prof. Dr.");
-    Instructor inst2(202, "Kemal Kaya", "kemal", "pass2", "Dr. Ogr. Uyesi");
-    Student student(102, "Zeynep Ak", "zeynep", "pass3", 10);
+    // Department composition geregi yikicida users ve courses elemanlarini delete eder
+    Instructor* inst1 = new Instructor(201, "Ayse Demir", "ayse", "pass1", "Prof. Dr.");
+    Instructor* inst2 = new Instructor(202, "Kemal Kaya", "kemal", "pass2", "Dr. Ogr. Uyesi");
+    Student* student = new Student(102, "Zeynep Ak", "zeynep", "pass3", 10);
 
-    dept.addUser(&inst1);
-    dept.addUser(&inst2);
-    dept.addUser(&student);
+    dept.addUser(inst1);
+    dept.addUser(inst2);
+    dept.addUser(student);
 
-    Course c1(1001, "Nesne Yonelimli Programlama", 6, inst1.getID());
-    Course c2(1002, "Veri Yapilari", 5, inst2.getID());
-    Course c3(1003, "Algoritmalar", 4, inst1.getID());
+    Course* c1 = new Course(1001, "Nesne Yonelimli Programlama", 6, 40, inst1);
+    Course* c2 = new Course(1002, "Veri Yapilari", 5, 40, inst2);
+    Course* c3 = new Course(1003, "Algoritmalar", 4, 40, inst1);
 
-    dept.addCourse(&c1);
-    dept.addCourse(&c2);
-    dept.addCourse(&c3);
+    dept.addCourse(c1);
+    dept.addCourse(c2);
+    dept.addCourse(c3);
 
     // Login ve template findById kontrolleri
     User* loggedIn = dept.login("zeynep", "pass3");
-    check(loggedIn == &student, "Department: dogru kullanici ile login", passed, failed);
+    check(loggedIn == student, "Department: dogru kullanici ile login", passed, failed);
 
     bool loginFailedThrown = false;
     try {
@@ -152,7 +157,7 @@ void DepartmentTest::run() {
     }
     check(loginFailedThrown, "Department: hatali login NotFoundException firlatir", passed, failed);
 
-    check(dept.findCourse(1001) == &c1, "Department: findCourse mevcut dersi bulur", passed, failed);
+    check(dept.findCourse(1001) == c1, "Department: findCourse mevcut dersi bulur", passed, failed);
 
     bool courseNotFoundThrown = false;
     try {
@@ -163,27 +168,27 @@ void DepartmentTest::run() {
     check(courseNotFoundThrown, "Department: olmayan ders NotFoundException firlatir", passed, failed);
 
     // Kredi limiti kontrolleri (maxCredits = 10)
-    dept.enroll(&student, 1001); // 6 kredi -> toplam 6
-    check(dept.totalCredits(student.getID()) == 6, "Department: ilk ders kaydi sonrasi toplam kredi 6", passed, failed);
+    dept.enroll(student, 1001); // 6 kredi -> toplam 6
+    check(dept.totalCredits(student->getID()) == 6, "Department: ilk ders kaydi sonrasi toplam kredi 6", passed, failed);
 
     bool creditLimitThrown = false;
     try {
-        dept.enroll(&student, 1002); // 6 + 5 = 11 > 10 -> RuleException
+        dept.enroll(student, 1002); // 6 + 5 = 11 > 10 -> RuleException
     } catch (const RuleException&) {
         creditLimitThrown = true;
     }
     check(creditLimitThrown, "Department: kredi limiti asiminda RuleException firlatir", passed, failed);
 
-    dept.enroll(&student, 1003); // 6 + 4 = 10 <= 10 -> basarili
-    check(dept.totalCredits(student.getID()) == 10, "Department: sinirda kayit sonrasi toplam kredi 10", passed, failed);
+    dept.enroll(student, 1003); // 6 + 4 = 10 <= 10 -> basarili
+    check(dept.totalCredits(student->getID()) == 10, "Department: sinirda kayit sonrasi toplam kredi 10", passed, failed);
 
     // Yetki kontrolleri (findOwnCourse)
-    Course* ownCourse = dept.findOwnCourse(1001, inst1.getID());
-    check(ownCourse == &c1, "Department: hoca kendi dersine erisebilir", passed, failed);
+    Course* ownCourse = dept.findOwnCourse(1001, inst1->getID());
+    check(ownCourse == c1, "Department: hoca kendi dersine erisebilir", passed, failed);
 
     bool unauthorizedThrown = false;
     try {
-        dept.findOwnCourse(1001, inst2.getID());
+        dept.findOwnCourse(1001, inst2->getID());
     } catch (const RuleException&) {
         unauthorizedThrown = true;
     }
@@ -191,7 +196,7 @@ void DepartmentTest::run() {
 
     bool ownCourseNotFoundThrown = false;
     try {
-        dept.findOwnCourse(9999, inst1.getID());
+        dept.findOwnCourse(9999, inst1->getID());
     } catch (const NotFoundException&) {
         ownCourseNotFoundThrown = true;
     }

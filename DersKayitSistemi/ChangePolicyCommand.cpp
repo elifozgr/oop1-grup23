@@ -36,13 +36,26 @@ void ChangePolicyCommand::execute() {
     cout << "2. Gecti/Kaldi (YT/YZ)" << endl;
 
     int choice = InputHelper::readInt("Seciminiz (1-2): ");
+    GradingPolicy* newPolicy = nullptr;
     if (choice == 1) {
-        course->setPolicy(new LetterGrading());
-        cout << "Notlandirma politikasi Harf Notu (AA-FF) olarak guncellendi." << endl;
+        newPolicy = new LetterGrading();
     } else if (choice == 2) {
-        course->setPolicy(new PassFailGrading());
-        cout << "Notlandirma politikasi Gecti/Kaldi (YT/YZ) olarak guncellendi." << endl;
+        newPolicy = new PassFailGrading();
     } else {
         throw RuleException("Gecersiz politika secimi.");
+    }
+
+    // setPolicy hata firlatirsa bellek sizintisini onlemek icin yeni politika silinir
+    try {
+        course->setPolicy(newPolicy);
+    } catch (...) {
+        delete newPolicy;
+        throw;
+    }
+
+    if (choice == 1) {
+        cout << "Notlandirma politikasi Harf Notu (AA-FF) olarak guncellendi." << endl;
+    } else {
+        cout << "Notlandirma politikasi Gecti/Kaldi (YT/YZ) olarak guncellendi." << endl;
     }
 }
