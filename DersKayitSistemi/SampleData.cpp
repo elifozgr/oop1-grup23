@@ -41,7 +41,7 @@ void SampleData::load(Department& dept) {
     Student* s2 = new Student(1002, "Mehmet Furuncu", "Mfuruncu", "12345", 30);
     Student* s3 = new Student(1003, "Ceren Kokten", "Ckokten", "12345", 30);
     Student* s4 = new Student(1004, "Elif Ozgur", "Eozgur", "12345", 30);
-    Student* s5 = new Student(1005, "Yasin Emrah Yagiz", "Yemrah", "12345", 30);
+    Student* s5 = new Student(1005, "Yasin Emrah Yagiz", "Yemrah", "12345", 8);
     dept.addUser(s1);
     dept.addUser(s2);
     dept.addUser(s3);
