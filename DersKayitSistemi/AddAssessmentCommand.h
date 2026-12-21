@@ -2,13 +2,6 @@
 // Yazar: Berker OZER
 // Tarih: 21.12.2026
 
-//
-//   MenuCommand: virtual std::string getLabel() const = 0; virtual void execute() = 0;
-//   InputHelper (static): readInt(prompt), readDouble(prompt), readLine(prompt)
-//   Department::findOwnCourse(courseID, instructorID), Department::printCoursesOfInstructor(id)
-//   Instructor::getID()
-//   Imzalar farkliysa sadece bu iki dosyadaki ilgili satirlar guncellenir.
-
 #ifndef ADDASSESSMENTCOMMAND_H
 #define ADDASSESSMENTCOMMAND_H
 
