@@ -17,6 +17,10 @@
 using namespace std;
 namespace {
 
+bool approxEqual(double a, double b, double eps = 1e-6) {
+    return fabs(a - b) < eps;
+}
+
 int passed = 0;
 int failed = 0;
 
@@ -55,15 +59,15 @@ void AssessmentTest::run() {
 
     cout << "-- contribution --" << endl;
     // PDF ornegi: 70, 8, 60 -> 21 + 16 + 30 = 67
-    check(midterm->contribution(70) == 21.0, "Exam contribution: 30 * 70 / 100 = 21");
-    check(hw->contribution(8) == 16.0, "Homework contribution: 20 * 8 / 10 = 16");
-    check(finalExam->contribution(60) == 30.0, "Exam contribution: 50 * 60 / 100 = 30");
-    check(project->contribution(105) == 26.25, "Project contribution bonuslu: 25 * 105 / 100 = 26.25");
+    check(approxEqual(midterm->contribution(70), 21.0), "Exam contribution: 30 * 70 / 100 = 21");
+    check(approxEqual(hw->contribution(8), 16.0), "Homework contribution: 20 * 8 / 10 = 16");
+    check(approxEqual(finalExam->contribution(60), 30.0), "Exam contribution: 50 * 60 / 100 = 30");
+    check(approxEqual(project->contribution(105), 26.25), "Project contribution bonuslu: 25 * 105 / 100 = 26.25");
 
     cout << "-- getMaxScore --" << endl;
-    check(midterm->getMaxScore() == 100, "Exam maks. not 100");
-    check(hw->getMaxScore() == 10, "Homework maks. not 10");
-    check(project->getMaxScore() == 110, "Project maks. not 100 + bonusLimit = 110");
+    check(approxEqual(midterm->getMaxScore(), 100.0), "Exam maks. not 100");
+    check(approxEqual(hw->getMaxScore(), 10.0), "Homework maks. not 10");
+    check(approxEqual(project->getMaxScore(), 110.0), "Project maks. not 100 + bonusLimit = 110");
 
     cout << "-- validateScore --" << endl;
     check(!scoreRejected(*midterm, 0), "Exam: 0 gecerli");
