@@ -53,7 +53,7 @@ void AssessmentTest::run() {
     Assessment* finalExam = new Exam("Final", 50, 40);
     Assessment* project = new Project("Project", 25, 10);
 
-    cout << "-- contribution --" << stdendl;
+    cout << "-- contribution --" << endl;
     // PDF ornegi: 70, 8, 60 -> 21 + 16 + 30 = 67
     check(midterm->contribution(70) == 21.0, "Exam contribution: 30 * 70 / 100 = 21");
     check(hw->contribution(8) == 16.0, "Homework contribution: 20 * 8 / 10 = 16");
