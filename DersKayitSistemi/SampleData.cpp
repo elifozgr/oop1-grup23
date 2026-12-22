@@ -101,5 +101,4 @@ void SampleData::load(Department& dept) {
     tryEnroll(dept, s5, 103);
 
     tryEnroll(dept, s2, 104);
-    tryEnroll(dept, s5, 104);
 }
