@@ -1,19 +1,30 @@
 // main.cpp
-// Ders Kayit ve Not Sistemi - ana program
 // Yazan: Elif Ozgur
-// Tarih: 15.12.2026
+// Tarih: 23.12.2026
+// Aciklama: Ornek verileri yukler ve ana menuyu baslatir.
 
+#include "Department.h"
+#include "SampleData.h"
+#include "Menu.h"
+#include "LoginCommand.h"
+#include "ListCoursesCommand.h"
+#include "RunTestsCommand.h"
 #include <iostream>
 #include <clocale>
 using namespace std;
 
-int main()
-{
-    setlocale(LC_ALL, "Turkish"); // Turkce karakterler icin
+int main() {
+    setlocale(LC_ALL, "Turkish");
 
-    cout << "Ders Kayit ve Not Sistemi" << endl;
+    Department dept("Bilgisayar Muhendisligi");
+    SampleData::load(dept);
 
-    // ornek veriler ve menuler sonraki adimlarda eklenecek
+    Menu mainMenu("Ders Kayit ve Not Sistemi");
+    mainMenu.addCommand(new LoginCommand(&dept));
+    mainMenu.addCommand(new ListCoursesCommand(&dept));
+    mainMenu.addCommand(new RunTestsCommand());
+    mainMenu.run();
 
+    cout << "Program sonlandi." << endl;
     return 0;
 }

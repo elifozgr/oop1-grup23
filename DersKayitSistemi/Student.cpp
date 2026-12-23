@@ -4,6 +4,11 @@
 
 #include <iostream>
 #include "Student.h"
+#include "Menu.h"
+#include "ListCoursesCommand.h"
+#include "EnrollCommand.h"
+#include "DropCommand.h"
+#include "ShowMyGradesCommand.h"
 using namespace std;
 
 // once taban sinif User'in constructor'i cagrilir
@@ -20,8 +25,12 @@ string Student::getRole() const {
 }
 
 void Student::showMenu(Department& dept) {
-    // GECICI: menu komutlari hazir olunca burasi doldurulacak
-    cout << "Ogrenci menusu henuz hazir degil." << endl;
+    Menu menu("Ogrenci Menusu - " + getName());
+    menu.addCommand(new ListCoursesCommand(&dept));
+    menu.addCommand(new EnrollCommand(&dept, this));
+    menu.addCommand(new DropCommand(&dept, this));
+    menu.addCommand(new ShowMyGradesCommand(&dept, this));
+    menu.run();
 }
 
 void Student::printProperties() const {

@@ -4,6 +4,14 @@
 
 #include <iostream>
 #include "Instructor.h"
+#include "Menu.h"
+#include "ShowMyCoursesCommand.h"
+#include "AddAssessmentCommand.h"
+#include "ChangePolicyCommand.h"
+#include "StartGradingCommand.h"
+#include "EnterScoreCommand.h"
+#include "ShowGradeListCommand.h"
+#include "FinalizeGradesCommand.h"
 using namespace std;
 
 Instructor::Instructor(int id, const string& name, const string& username, const string& password, const string& academicTitle)
@@ -19,8 +27,15 @@ string Instructor::getRole() const {
 }
 
 void Instructor::showMenu(Department& dept) {
-    // GECICI: menu komutlari hazir olunca burasi doldurulacak
-    cout << "Ogretim elemani menusu henuz hazir degil." << endl;
+    Menu menu("Ogretim Elemani Menusu - " + getName());
+    menu.addCommand(new ShowMyCoursesCommand(&dept, this));
+    menu.addCommand(new AddAssessmentCommand(dept, *this));
+    menu.addCommand(new ChangePolicyCommand(dept, this));
+    menu.addCommand(new StartGradingCommand(&dept, this));
+    menu.addCommand(new EnterScoreCommand(&dept, this));
+    menu.addCommand(new ShowGradeListCommand(&dept, this));
+    menu.addCommand(new FinalizeGradesCommand(dept, this));
+    menu.run();
 }
 
 void Instructor::printProperties() const {
